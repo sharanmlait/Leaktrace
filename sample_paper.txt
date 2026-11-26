@@ -1,0 +1,17 @@
+Instructions: {Attempt any five|Answer any five} questions. {Marks are shown in brackets.|The marks for each question are given in brackets.}
+
+Q1. {Calculate|Find} the worst-case time complexity of binary search on a sorted array of n elements. [4]
+
+Q2. {Ravi|Amit} inserts the keys 15, 22, 36 and 50 into a hash table of size 7 using h(k) = k mod 7. {Show|Illustrate} the table after each insertion. [6]
+
+Q3. {Explain briefly|Describe in short} how a stack can be used to check balanced parentheses in an expression. [5]
+
+Q4. {Priya|Neha} has a singly linked list of 100 nodes. {Write a program|Write code} to reverse it without using extra memory. [8]
+
+Q5. {Differentiate between|Distinguish between} a binary tree and a binary search tree with one example each. [5]
+
+Q6. {Draw|Sketch} the AVL tree obtained by inserting 10, 20, 30, 40 and 50 in that order. [6]
+
+Q7. {State|Mention} two advantages of a circular queue over a linear queue. [3]
+
+Q8. {Compare|Contrast} breadth-first search and depth-first search on a graph with six vertices. [6]

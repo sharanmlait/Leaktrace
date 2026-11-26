@@ -1,0 +1,5 @@
+flask>=3.0
+reportlab>=4.0
+rapidfuzz>=3.0
+pillow>=10.0
+pytesseract>=0.3   # optional: photo/screenshot OCR (also install the Tesseract program)

@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>{{ exam.title }}</h2>
+<p class="mut">{{ copies|length }} copies · {{ nslots }} variant slots · any two copies differ in at least {{ exam.min_dist }} slots</p>
+<a class="btn" href="{{ url_for('download_zip', eid=exam.id) }}">Download all copies (ZIP)</a></div>
+<div class="card"><h2>Check a leaked paper</h2>
+<form method="post" action="{{ url_for('analyze', eid=exam.id) }}" enctype="multipart/form-data">
+<label for="x">Paste the leaked text (a retyped version works)</label><textarea id="x" name="text" style="min-height:130px"></textarea>
+<label for="ph">Or upload a photo or screenshot</label><input id="ph" type="file" name="photo" accept="image/*">
+<button>Trace this leak</button></form></div>
+{% if leaks %}<div class="card"><h2>Past checks</h2><table><tr><th>When</th><th>Source</th><th>Verdict</th><th>Top match</th><th></th></tr>
+{% for l in leaks %}<tr><td>{{ l.created }}</td><td>{{ l.source }}</td><td>{{ l.result.verdict }}</td>
+<td>{% set t = l.result.ranking[0]['copy'] if l.result.ranking else None %}{% if t and l.result.verdict in ['strong','possible'] %}Copy {{ t.copy_no }} (roll {{ t.roll }}){% else %}-{% endif %}</td>
+<td><a href="{{ url_for('leak_page', lid=l.id) }}">Details</a></td></tr>{% endfor %}</table></div>{% endif %}
+<div class="card"><h2>Copies</h2><table><tr><th>Copy</th><th>Name</th><th>Roll</th><th>Hall / Seat</th><th></th></tr>
+{% for c in copies %}<tr><td>{{ c.copy_no }}</td><td>{{ c.name }}</td><td>{{ c.roll }}</td><td>{{ c.hall }} / {{ c.seat }}</td>
+<td><a href="{{ url_for('download_copy', eid=exam.id, cid=c.id) }}">PDF</a></td></tr>{% endfor %}</table></div>
+{% endblock %}

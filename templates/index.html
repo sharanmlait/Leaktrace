@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>New exam</h2>
+<p class="mut">Write the paper once. Wrap every spot that can be worded two ways as <code>{option A|option B}</code>.
+Each student gets a different combination, so a leaked paper points to one copy.</p>
+<form method="post" action="{{ url_for('create_exam') }}" enctype="multipart/form-data">
+<label for="t">Exam title</label><input id="t" name="title" value="Data Structures Mid-Term" required>
+<label for="p">Paper text (blank line between questions)</label><textarea id="p" name="template" required>{{ sample }}</textarea>
+<label for="s">Student list (CSV with columns: name, roll, hall, seat)</label>
+<input id="s" type="file" name="students" accept=".csv" required>
+<p class="small"><a href="{{ url_for('sample_students') }}">Download a sample CSV</a></p>
+<button>Create copies</button></form></div>
+<div class="card"><h2>Exams</h2>
+{% if exams %}<table><tr><th>Title</th><th>Copies</th><th>Created</th><th></th></tr>
+{% for e in exams %}<tr><td>{{ e.title }}</td><td>{{ e.n }}</td><td>{{ e.created }}</td>
+<td><a href="{{ url_for('exam_page', eid=e.id) }}">Open</a></td></tr>{% endfor %}</table>
+{% else %}<p class="mut">No exams yet. Create one above to generate the copies.</p>{% endif %}</div>
+{% endblock %}

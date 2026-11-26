@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block body %}
+{% set top = r.ranking[0]['copy'] if r.ranking else None %}
+<div class="verdict {{ r.verdict }}">
+{% if r.verdict == 'strong' %}<div class="stamp">Strong match: copy #{{ top.copy_no }}</div>
+<p>Roll {{ top.roll }} {% if top.name %}({{ top.name }}){% endif %}, hall {{ top.hall }}, seat {{ top.seat }}. {{ r.ranking[0].agree }} of {{ r.known }} readable slots agree, and no other copy comes close.</p>
+{% elif r.verdict == 'possible' %}<div class="stamp">Possible match: copy #{{ top.copy_no }}</div>
+<p>Roll {{ top.roll }}, hall {{ top.hall }}, seat {{ top.seat }}. {{ r.ranking[0].agree }} of {{ r.known }} readable slots agree, but the evidence is not decisive. Check the table below.</p>
+{% elif r.verdict == 'ambiguous' %}<div class="stamp">Ambiguous</div><p>Several copies fit equally well. This leak does not contain enough of the paper to single one out.</p>
+{% else %}<div class="stamp">Not enough evidence</div><p>Only {{ r.known }} of {{ r.total }} slots could be read. Paste a longer part of the leaked paper.</p>{% endif %}
+<p class="small mut">This is investigative evidence, not proof. A person should review it before any action is taken.</p></div>
+<div class="card"><h3>Closest copies</h3><table><tr><th>Copy</th><th>Roll</th><th>Hall / Seat</th><th>Slots agreeing</th><th>Slots disagreeing</th></tr>
+{% for x in r.ranking %}<tr><td>{{ x['copy'].copy_no }}</td><td>{{ x['copy'].roll }}</td><td>{{ x['copy'].hall }} / {{ x['copy'].seat }}</td><td>{{ x.agree }}</td><td>{{ x.mismatch }}</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Evidence slot by slot</h3><table><tr><th>Slot</th><th>Leaked text shows</th><th>Matches top copy?</th></tr>
+{% for d in r.detail %}<tr><td>{{ d.slot }}</td>
+<td>{% if d.pick is none %}<span class="mut">unreadable</span>{% else %}{{ d.options[d.pick] }}{% endif %}
+<span class="small mut">(options: {{ d.options|join(' / ') }})</span></td>
+<td>{% if d.pick is none or not top_code %}-{% elif d.pick == top_code[loop.index0] %}<span class="ok">yes</span>{% else %}<span class="bad">no</span>{% endif %}</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Text that was analysed</h3><p class="small mut">Source: {{ leak.source }}</p><pre style="white-space:pre-wrap">{{ leak.leaked_text }}</pre></div>
+<a href="{{ url_for('exam_page', eid=exam.id) }}">Back to {{ exam.title }}</a>
+{% endblock %}
